@@ -1,5 +1,4 @@
-# 6-8th-grade
-<!DOCTYPE html>
+# 6-8th-grade<!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
@@ -330,7 +329,6 @@ function uniqueOptions(correct, wrongPool, count = 3) {
     if (set.size >= count + 1) break;
     if (String(w) !== String(correct)) set.add(String(w));
   }
-  // если не хватает — добиваем числами
   let extra = 1;
   while (set.size < count + 1) {
     const cand = `${parseInt(correct) + extra * 2}`;
@@ -349,7 +347,7 @@ function formatDateTime(d) {
   return `${pad(d.getDate())}.${pad(d.getMonth()+1)}.${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
 }
 
-// ============ ГЕНЕРАТОР ВОПРОСОВ (только прямая пропорция) ============
+// ============ ГЕНЕРАТОР ВОПРОСОВ (только прямая пропорция, целые числа) ============
 function generateQuestions() {
   const questions = [];
 
@@ -399,12 +397,6 @@ function generateQuestions() {
   const total3a = count3a * pricePerItem3;
   const count3b = randInt(5, 12);
   const ans3 = count3b * pricePerItem3;
-  const wrong3 = [
-    ans3 + pricePerItem3,
-    ans3 - pricePerItem3,
-    Math.round(total3a * count3b / count3a) !== ans3 ? Math.round(total3a * count3b / count3a) : ans3 + 5,
-    ans3 + randInt(5, 15)
-  ];
   questions.push({
     type: 'input',
     text: `${count3a} ручки стоят ${total3a} рублей. Сколько рублей будут стоить ${count3b} таких же ручек?`,
@@ -414,14 +406,11 @@ function generateQuestions() {
   });
 
   // ---------- Q4: Найди x в пропорции (прямая пропорция) ----------
-  // x / a = b / c, где b = x*k, c = a*k — всё целое
   const x4 = randInt(2, 10);
   const a4 = randInt(2, 8);
   const k4 = randInt(2, 5);
   const b4 = x4 * k4;
   const c4 = a4 * k4;
-  // Проверка: x4/a4 = b4/c4 → x4*c4 = x4*a4*k4; a4*b4 = a4*x4*k4 — равны ✓
-  const wrong4 = [x4 + 2, x4 - 1 > 0 ? x4 - 1 : x4 + 3, x4 * 2, a4];
   questions.push({
     type: 'input',
     text: `Найди неизвестный член пропорции: x / ${a4} = ${b4} / ${c4}`,
@@ -430,28 +419,27 @@ function generateQuestions() {
     explanation: `x · ${c4} = ${a4} · ${b4} → ${c4}x = ${a4*b4} → x = ${a4*b4} ÷ ${c4} = ${x4}.`
   });
 
-  // ---------- Q5: Насос (прямая пропорция) ----------
-  const rate5 = randInt(10, 30); // литров в час
-  const hours5a = randInt(2, 5);
-  const liters5a = rate5 * hours5a;
-  const hours5b = randInt(5, 10);
-  const liters5b = rate5 * hours5b;
-  const wrong5 = [liters5b + rate5, liters5b - rate5, rate5 * (hours5b + 1), liters5b + randInt(5, 20)];
+  // ---------- Q5: Печенье и мука (ПРЯМАЯ пропорция) ----------
+  const cookiesA5 = randInt(10, 30) * 5; // 50..150 штук
+  const flourA5 = randInt(2, 5) * 100; // 200..500 г
+  const cookiesB5 = randInt(3, 8) * 10; // 30..80 штук
+  const flourPerCookie5 = flourA5 / cookiesA5; // г на одну штуку
+  const flourB5 = Math.round(cookiesB5 * flourPerCookie5); // целое число
   questions.push({
     type: 'input',
-    text: `За ${hours5a} часов насос выкачал ${liters5a} литров воды. Сколько литров выкачает этот насос за ${hours5b} часов (при той же производительности)?`,
-    hint: 'Найди, сколько литров насос выкачивает за 1 час.',
-    correct: String(liters5b),
-    explanation: `Производительность: ${liters5a} ÷ ${hours5a} = ${rate5} л/ч. За ${hours5b} часов: ${rate5} × ${hours5b} = ${liters5b} л.`
+    text: `Для приготовления ${cookiesA5} штук печенья требуется ${flourA5} г муки. Сколько граммов муки потребуется для ${cookiesB5} штук такого же печенья?`,
+    hint: 'Найди, сколько муки идёт на одно печенье.',
+    correct: String(flourB5),
+    explanation: `На одно печенье: ${flourA5} ÷ ${cookiesA5} = ${flourPerCookie5} г. На ${cookiesB5} штук: ${flourPerCookie5} × ${cookiesB5} = ${flourB5} г.`
   });
 
-  // ---------- Q6: Автомобиль (прямая пропорция) ----------
-  const speed6 = randInt(3, 12) * 10; // 30..120 км/ч
-  const time6a = randInt(2, 5);
-  const dist6a = speed6 * time6a;
-  const time6b = randInt(5, 9);
-  const dist6b = speed6 * time6b;
-  const wrong6 = [dist6b + speed6, dist6b - speed6, speed6 * (time6b + 1), dist6b + randInt(10, 50)];
+  // ---------- Q6: Автомобиль (прямая пропорция, ТОЛЬКО ЦЕЛЫЕ числа) ----------
+  // Подбираем так, чтобы расстояние было целым
+  const speed6 = randInt(4, 12) * 10; // 40..120 км/ч, кратно 10
+  const time6a = randInt(2, 5); // 2..5 часов
+  const dist6a = speed6 * time6a; // всегда целое
+  const time6b = randInt(5, 9); // 5..9 часов
+  const dist6b = speed6 * time6b; // всегда целое
   questions.push({
     type: 'input',
     text: `Автомобиль за ${time6a} часа проехал ${dist6a} км. Сколько километров он проедет за ${time6b} часов с той же скоростью?`,
@@ -463,11 +451,9 @@ function generateQuestions() {
   // ---------- Q7: Компот — ягоды и сахар (прямая пропорция) ----------
   const berriesPart7 = 2;
   const sugarPart7 = randInt(2, 5);
-  // Чтобы sugar был целым, berries должен делиться на berriesPart7
   const berriesMult7 = randInt(3, 10);
-  const berries7 = berriesPart7 * berriesMult7 * 10; // 60..200, делится на 2
-  const sugar7 = berries7 * sugarPart7 / berriesPart7; // целое
-  const wrong7 = [sugar7 + berriesMult7 * 10, sugar7 - berriesMult7 * 10, sugar7 + 50, sugar7 - 30].filter(x => x > 0 && x !== sugar7);
+  const berries7 = berriesPart7 * berriesMult7 * 10;
+  const sugar7 = berries7 * sugarPart7 / berriesPart7;
   questions.push({
     type: 'input',
     text: `Для приготовления компота ягоды и сахар берут в отношении ${berriesPart7} : ${sugarPart7}. Сколько граммов сахара нужно, если взяли ${berries7} г ягод?`,
@@ -482,7 +468,6 @@ function generateQuestions() {
   const mult8 = randInt(3, 8);
   const milkB8 = milkA8 * mult8;
   const cheeseB8 = cheeseA8 * mult8;
-  const wrong8 = [cheeseB8 + cheeseA8, cheeseB8 - cheeseA8, cheeseA8 * (mult8 + 1), cheeseB8 + 10];
   questions.push({
     type: 'input',
     text: `Из ${milkA8} кг молока получают ${cheeseA8} кг сыра. Сколько кг сыра можно получить из ${milkB8} кг молока?`,
@@ -495,7 +480,6 @@ function generateQuestions() {
   const ratioB9 = ratioA9 + randInt(1, 4);
   const speedA9 = randInt(3, 10) * ratioA9;
   const speedB9 = (speedA9 / ratioA9) * ratioB9;
-  const wrong9 = [speedB9 + ratioB9, speedB9 - ratioA9, speedA9 + ratioB9, speedB9 + 5];
   questions.push({
     type: 'input',
     text: `Отношение двух скоростей равно ${ratioA9} : ${ratioB9}. Первая скорость — ${speedA9} км/ч. Найди вторую скорость (в км/ч).`,
@@ -508,7 +492,7 @@ function generateQuestions() {
   const p2 = randInt(2, 6);
   const mult10 = randInt(2, 8);
   const p3 = p1 * mult10;
-  const p4correct = p2 * mult10; // целое: p2 * (p3/p1) = p2 * mult10
+  const p4correct = p2 * mult10;
   const p4wrong = p4correct + randInt(1, 3) * (Math.random() < 0.5 ? 1 : -1);
   if (p4wrong === p4correct) p4wrong = p4correct + 2;
   const wrongOptions10 = [
