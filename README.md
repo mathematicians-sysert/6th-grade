@@ -233,7 +233,7 @@
     margin-bottom: 6px;
     color: #4a5568;
   }
-  .form-group input, .form-group select {
+  .form-group input {
     width: 100%;
     padding: 12px 16px;
     border: 2px solid #e2e8f0;
@@ -242,7 +242,7 @@
     font-family: inherit;
     transition: border-color 0.2s;
   }
-  .form-group input:focus, .form-group select:focus {
+  .form-group input:focus {
     outline: none;
     border-color: #667eea;
   }
@@ -264,6 +264,19 @@
     text-align: left;
     line-height: 1.5;
   }
+  .success-notice {
+    background: #c6f6d5;
+    border-left: 4px solid #38a169;
+    padding: 16px 20px;
+    border-radius: 10px;
+    font-size: 14px;
+    color: #22543d;
+    margin-top: 16px;
+    text-align: left;
+    line-height: 1.6;
+  }
+  .success-notice strong { display: block; margin-bottom: 6px; }
+  .success-notice a { color: #2f855a; font-weight: 700; }
   .timer {
     display: inline-block;
     background: rgba(255,255,255,0.2);
@@ -378,21 +391,12 @@ function generateQuestions() {
   });
 
   // Q4: Пропорция x/a = b/c
-  const a4 = randInt(3, 8);
-  const x4 = randInt(2, 10);
-  const c4 = randInt(3, 10);
-  const b4 = (x4 * c4) / a4;
-  // Чтобы b было целым, подберём
-  let a4f = a4, c4f = c4, b4f, x4f = x4;
-  // Сделаем так: x/a = b/c => b = x*c/a. Подбираем чтобы делилось.
-  // Упростим: возьмём a и c кратные одному числу
   const k4 = randInt(2, 5);
-  a4f = k4 * randInt(1, 3);
-  c4f = k4 * randInt(2, 4);
-  x4f = randInt(2, 8) * k4;
-  b4f = (x4f * c4f) / a4f;
+  let a4f = k4 * randInt(1, 3);
+  let c4f = k4 * randInt(2, 4);
+  let x4f = randInt(2, 8) * k4;
+  let b4f = (x4f * c4f) / a4f;
   if (!Number.isInteger(b4f)) {
-    // fallback
     a4f = 5; c4f = 15; x4f = 4; b4f = 12;
   }
   questions.push({
@@ -404,21 +408,15 @@ function generateQuestions() {
   });
 
   // Q5: Рабочие и дни (обратная пропорция)
-  const workers5a = randInt(3, 6);
-  const days5a = randInt(6, 15);
-  const workers5b = randInt(workers5a + 1, workers5a + 4);
-  const totalWork5 = workers5a * days5a;
-  // Подбираем чтобы делилось
-  let w5a = workers5a, d5a = days5a, w5b = workers5b, d5b;
-  d5b = totalWork5 / w5b;
-  if (!Number.isInteger(d5b)) {
-    // подберем workers5b
-    for (let w = w5a + 1; w <= w5a + 6; w++) {
-      if (totalWork5 % w === 0) { w5b = w; d5b = totalWork5 / w; break; }
-    }
+  let w5a = randInt(3, 6);
+  let d5a = randInt(6, 15);
+  let totalWork5 = w5a * d5a;
+  let w5b, d5b;
+  for (let w = w5a + 1; w <= w5a + 6; w++) {
+    if (totalWork5 % w === 0) { w5b = w; d5b = totalWork5 / w; break; }
   }
-  if (!Number.isInteger(d5b)) { w5a = 4; d5a = 12; w5b = 6; d5b = 8; }
-  const wrong5 = [d5b + 2, d5b - 1, Math.round(totalWork5 / w5a * w5b / w5a)].filter(x => x !== d5b && x > 0);
+  if (!Number.isInteger(d5b)) { w5a = 4; d5a = 12; w5b = 6; d5b = 8; totalWork5 = 48; }
+  const wrong5 = [d5b + 2, d5b - 1, d5b + 3].filter(x => x !== d5b && x > 0);
   questions.push({
     type: 'choice',
     text: `${w5a} рабочих выполняют работу за ${d5a} дней. За сколько дней выполнят эту же работу ${w5b} рабочих (при той же производительности)?`,
@@ -501,7 +499,7 @@ function generateQuestions() {
 }
 
 // ============ СОСТОЯНИЕ ============
-let student = { fio: '', grade: '', school: '' };
+let student = { lastName: '', firstName: '' };
 let questions = [];
 let current = 0;
 let score = 0;
@@ -511,6 +509,7 @@ let answered = false;
 let startTime = null;
 let endTime = null;
 let timerInterval = null;
+let lastFileName = '';
 
 // ============ ЭКРАНЫ ============
 const content = document.getElementById('content');
@@ -525,61 +524,52 @@ function showRegistration() {
     <div class="reg-form">
       <h2 style="margin-bottom:8px; text-align:center;">📝 Регистрация</h2>
       <p style="text-align:center; color:#718096; margin-bottom:24px; font-size:14px;">
-        Заполни данные перед началом теста
+        Укажи фамилию и имя перед началом теста
       </p>
       <div class="form-group">
-        <label for="fio">ФИО ученика *</label>
-        <input type="text" id="fio" placeholder="Иванов Иван Иванович" autocomplete="off">
-        <div class="form-error" id="fioError">Введи ФИО полностью</div>
+        <label for="lastName">Фамилия *</label>
+        <input type="text" id="lastName" placeholder="Иванов" autocomplete="off">
+        <div class="form-error" id="lastNameError">Введи фамилию</div>
       </div>
       <div class="form-group">
-        <label for="school">Школа</label>
-        <input type="text" id="school" placeholder="МБОУ СОШ № 1" autocomplete="off">
-      </div>
-      <div class="form-group">
-        <label for="grade">Класс *</label>
-        <select id="grade">
-          <option value="">— выбери —</option>
-          <option value="6А">6А</option>
-          <option value="6Б">6Б</option>
-          <option value="6В">6В</option>
-          <option value="6Г">6Г</option>
-          <option value="6Д">6Д</option>
-        </select>
-        <div class="form-error" id="gradeError">Выбери класс</div>
+        <label for="firstName">Имя *</label>
+        <input type="text" id="firstName" placeholder="Иван" autocomplete="off">
+        <div class="form-error" id="firstNameError">Введи имя</div>
       </div>
       <div class="btn-row" style="justify-content:center;">
         <button class="btn btn-primary" id="startBtn">Начать тест →</button>
       </div>
       <div class="notice">
-        ⚠️ После начала теста будет идти отсчёт времени. Результаты будут сохранены в файл с твоим ФИО.
+        ⚠️ После завершения теста файл с результатами будет <strong>автоматически сформирован и скачан</strong> на твоё устройство. Имя файла — твоя фамилия и имя. Тебе останется загрузить его в общую папку Облака Mail.ru.
       </div>
     </div>
   `;
   document.getElementById('startBtn').addEventListener('click', startTest);
+  document.getElementById('firstName').addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') startTest();
+  });
 }
 
 function startTest() {
-  const fio = document.getElementById('fio').value.trim();
-  const grade = document.getElementById('grade').value;
-  const school = document.getElementById('school').value.trim();
+  const lastName = document.getElementById('lastName').value.trim();
+  const firstName = document.getElementById('firstName').value.trim();
 
   let valid = true;
-  if (fio.split(' ').length < 2 || fio.length < 5) {
-    document.getElementById('fioError').classList.add('show');
+  if (lastName.length < 2) {
+    document.getElementById('lastNameError').classList.add('show');
     valid = false;
   } else {
-    document.getElementById('fioError').classList.remove('show');
+    document.getElementById('lastNameError').classList.remove('show');
   }
-  if (!grade) {
-    document.getElementById('gradeError').classList.add('show');
+  if (firstName.length < 2) {
+    document.getElementById('firstNameError').classList.add('show');
     valid = false;
   } else {
-    document.getElementById('gradeError').classList.remove('show');
+    document.getElementById('firstNameError').classList.remove('show');
   }
   if (!valid) return;
 
-  student = { fio, grade, school };
+  student = { lastName, firstName };
   questions = generateQuestions();
   current = 0;
   score = 0;
@@ -712,6 +702,57 @@ function checkAnswer() {
   });
 }
 
+// ============ ФОРМИРОВАНИЕ И СКАЧИВАНИЕ ФАЙЛА ============
+function buildFileContent() {
+  const elapsedSec = Math.floor((endTime - startTime) / 1000);
+  const percent = (score / questions.length) * 100;
+
+  let c = `========================================\n`;
+  c += `  СТАТИСТИКА ТЕСТА\n`;
+  c += `  Тема: Отношения и пропорции (6 класс)\n`;
+  c += `========================================\n\n`;
+  c += `УЧЕНИК\n`;
+  c += `  Фамилия: ${student.lastName}\n`;
+  c += `  Имя:     ${student.firstName}\n`;
+  c += `\n`;
+  c += `ВРЕМЯ ВЫПОЛНЕНИЯ\n`;
+  c += `  Начало:       ${formatDateTime(startTime)}\n`;
+  c += `  Окончание:    ${formatDateTime(endTime)}\n`;
+  c += `  Длительность: ${formatTime(elapsedSec)}\n`;
+  c += `\n`;
+  c += `РЕЗУЛЬТАТ\n`;
+  c += `  Правильных ответов: ${score} из ${questions.length}\n`;
+  c += `  Процент: ${percent}%\n`;
+  c += `\n`;
+  c += `ДЕТАЛИЗАЦИЯ ОТВЕТОВ\n`;
+  c += `----------------------------------------\n`;
+  answers.forEach((a, i) => {
+    c += `\nВопрос ${i + 1}: ${a.question}\n`;
+    c += `  Ответ ученика:    ${a.userAnswer}\n`;
+    c += `  Правильный ответ: ${a.correctAnswer}\n`;
+    c += `  Статус: ${a.correct ? 'ВЕРНО' : 'НЕВЕРНО'}\n`;
+  });
+  c += `\n========================================\n`;
+  c += `Файл сформирован: ${formatDateTime(new Date())}\n`;
+  c += `========================================\n`;
+  return c;
+}
+
+function downloadResultFile() {
+  const fileContent = buildFileContent();
+  const blob = new Blob([fileContent], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  lastFileName = `${student.lastName}_${student.firstName}_результат.txt`;
+  a.href = url;
+  a.download = lastFileName;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  return lastFileName;
+}
+
 function showResult() {
   clearInterval(timerInterval);
   endTime = new Date();
@@ -721,6 +762,9 @@ function showResult() {
   document.getElementById('progressText').textContent = 'Тест завершён';
   document.getElementById('scoreText').textContent = `Баллы: ${score}`;
   timerEl.style.display = 'none';
+
+  // АВТОМАТИЧЕСКОЕ скачивание файла
+  const fileName = downloadResultFile();
 
   const percent = (score / questions.length) * 100;
   let emoji, title, message;
@@ -743,91 +787,32 @@ function showResult() {
       <div class="result-score">${score} <span>/ ${questions.length}</span></div>
       <div class="result-message">${message}</div>
       <div class="time-info">
-        <div><strong>Ученик:</strong> ${student.fio}</div>
-        <div><strong>Класс:</strong> ${student.grade}${student.school ? ' • ' + student.school : ''}</div>
+        <div><strong>Ученик:</strong> ${student.lastName} ${student.firstName}</div>
         <div><strong>Начало теста:</strong> ${formatDateTime(startTime)}</div>
         <div><strong>Окончание теста:</strong> ${formatDateTime(endTime)}</div>
         <div><strong>Время выполнения:</strong> ${formatTime(elapsedSec)}</div>
         <div><strong>Результат:</strong> ${score} из ${questions.length} (${percent}%)</div>
       </div>
       <div class="result-details">${details}</div>
+      <div class="success-notice">
+        <strong>✅ Файл со статистикой автоматически сформирован и скачан!</strong>
+        Имя файла: <strong>${fileName}</strong><br><br>
+        📌 <strong>Загрузи файл в общую папку Облака Mail.ru:</strong><br>
+        1. Открой <a href="https://cloud.mail.ru/public/i5Pb/rSJ6bCG6b" target="_blank">общую папку в Облаке Mail.ru</a><br>
+        2. Нажми кнопку «Загрузить» и выбери скачанный файл <strong>${fileName}</strong><br>
+        3. Файл будет сохранён в общей папке.
+      </div>
       <div class="btn-row" style="justify-content:center;">
-        <button class="btn btn-success" id="sendBtn">📤 Отправить результаты</button>
+        <button class="btn btn-success" id="downloadAgainBtn">📥 Скачать файл ещё раз</button>
         <button class="btn btn-secondary" id="restartBtn">🔄 Пройти ещё раз</button>
       </div>
-      <div class="notice" id="sendNotice" style="display:none;"></div>
     </div>
   `;
 
-  document.getElementById('sendBtn').addEventListener('click', sendResults);
+  document.getElementById('downloadAgainBtn').addEventListener('click', downloadResultFile);
   document.getElementById('restartBtn').addEventListener('click', () => {
     showRegistration();
   });
-}
-
-// ============ ФОРМИРОВАНИЕ И СКАЧИВАНИЕ ФАЙЛА ============
-function sendResults() {
-  const notice = document.getElementById('sendNotice');
-  notice.style.display = 'block';
-  notice.innerHTML = '⏳ Формируем файл статистики...';
-
-  setTimeout(() => {
-    const elapsedSec = Math.floor((endTime - startTime) / 1000);
-    const percent = (score / questions.length) * 100;
-
-    let fileContent = `========================================\n`;
-    fileContent += `  СТАТИСТИКА ТЕСТА\n`;
-    fileContent += `  Тема: Отношения и пропорции (6 класс)\n`;
-    fileContent += `========================================\n\n`;
-    fileContent += `УЧЕНИК\n`;
-    fileContent += `  ФИО:    ${student.fio}\n`;
-    fileContent += `  Класс:  ${student.grade}\n`;
-    if (student.school) fileContent += `  Школа:  ${student.school}\n`;
-    fileContent += `\n`;
-    fileContent += `ВРЕМЯ ВЫПОЛНЕНИЯ\n`;
-    fileContent += `  Начало:     ${formatDateTime(startTime)}\n`;
-    fileContent += `  Окончание:  ${formatDateTime(endTime)}\n`;
-    fileContent += `  Длительность: ${formatTime(elapsedSec)}\n`;
-    fileContent += `\n`;
-    fileContent += `РЕЗУЛЬТАТ\n`;
-    fileContent += `  Правильных ответов: ${score} из ${questions.length}\n`;
-    fileContent += `  Процент: ${percent}%\n`;
-    fileContent += `\n`;
-    fileContent += `ДЕТАЛИЗАЦИЯ ОТВЕТОВ\n`;
-    fileContent += `----------------------------------------\n`;
-    answers.forEach((a, i) => {
-      fileContent += `\nВопрос ${i + 1}: ${a.question}\n`;
-      fileContent += `  Ответ ученика: ${a.userAnswer}\n`;
-      fileContent += `  Правильный ответ: ${a.correctAnswer}\n`;
-      fileContent += `  Статус: ${a.correct ? 'ВЕРНО' : 'НЕВЕРНО'}\n`;
-    });
-    fileContent += `\n========================================\n`;
-    fileContent += `Файл сформирован: ${formatDateTime(new Date())}\n`;
-    fileContent += `========================================\n`;
-
-    // Скачивание файла
-    const blob = new Blob([fileContent], { type: 'text/plain;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    // Имя файла = ФИО ученика
-    const fileName = student.fio.replace(/\s+/g, '_') + '_результат.txt';
-    a.href = url;
-    a.download = fileName;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-
-    notice.innerHTML = `
-      ✅ <strong>Файл сформирован и скачан!</strong><br>
-      Имя файла: <strong>${fileName}</strong><br><br>
-      📌 <strong>Чтобы сохранить файл в облако Mail.ru:</strong><br>
-      1. Открой <a href="https://cloud.mail.ru/public/i5Pb/rSJ6bCG6b" target="_blank" style="color:#667eea; font-weight:700;">общую папку в Облаке Mail.ru</a><br>
-      2. Нажми кнопку «Загрузить» и выбери скачанный файл <strong>${fileName}</strong><br>
-      3. Файл будет сохранён в общей папке под твоим именем.<br><br>
-      <em style="color:#744210;">Примечание: браузер не может напрямую загружать файлы в облако Mail.ru без авторизации — это ограничение безопасности. Поэтому файл скачивается на устройство, а загрузку в облако нужно выполнить вручную (это займёт 10 секунд).</em>
-    `;
-  }, 500);
 }
 
 // ============ СТАРТ ============
