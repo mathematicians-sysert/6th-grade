@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Тест: Отношения и пропорции — 6 класс</title>
+<title>Тест: Прямая пропорция — 6 класс</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/latin-400-normal.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/latin-700-normal.css">
 <style>
@@ -223,7 +223,6 @@
   .result-item:last-child { border-bottom: none; }
   .result-item .status-ok { color: #38a169; font-weight: 700; }
   .result-item .status-no { color: #e53e3e; font-weight: 700; }
-  /* Регистрация */
   .reg-form { max-width: 500px; margin: 0 auto; }
   .form-group { margin-bottom: 18px; text-align: left; }
   .form-group label {
@@ -296,7 +295,7 @@
 <body>
   <div class="container">
     <div class="header">
-      <h1>📐 Отношения и пропорции</h1>
+      <h1>📐 Прямая пропорциональность</h1>
       <p>Практический тест для 6 класса • 10 вопросов</p>
       <div class="timer" id="timer" style="display:none;">⏱ <span id="timerValue">00:00</span></div>
     </div>
@@ -324,6 +323,22 @@ function shuffle(arr) {
   }
   return a;
 }
+function uniqueOptions(correct, wrongPool, count = 3) {
+  const set = new Set([correct]);
+  const shuffled = shuffle(wrongPool);
+  for (const w of shuffled) {
+    if (set.size >= count + 1) break;
+    if (String(w) !== String(correct)) set.add(String(w));
+  }
+  // если не хватает — добиваем числами
+  let extra = 1;
+  while (set.size < count + 1) {
+    const cand = `${parseInt(correct) + extra * 2}`;
+    if (!set.has(cand)) set.add(cand);
+    extra++;
+  }
+  return shuffle([...set]);
+}
 function formatTime(seconds) {
   const m = Math.floor(seconds / 60).toString().padStart(2, '0');
   const s = (seconds % 60).toString().padStart(2, '0');
@@ -334,11 +349,11 @@ function formatDateTime(d) {
   return `${pad(d.getDate())}.${pad(d.getMonth()+1)}.${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
 }
 
-// ============ ГЕНЕРАТОР ВОПРОСОВ ============
+// ============ ГЕНЕРАТОР ВОПРОСОВ (только прямая пропорция) ============
 function generateQuestions() {
   const questions = [];
 
-  // Q1: Упрости отношение
+  // ---------- Q1: Упрости отношение ----------
   const div1 = randInt(3, 9);
   const a1 = randInt(2, 8) * div1;
   const b1 = randInt(2, 8) * div1;
@@ -347,18 +362,19 @@ function generateQuestions() {
   const wrong1 = [
     `${b1/g1} : ${a1/g1}`,
     `${a1/g1+1} : ${b1/g1}`,
-    `${a1} : ${b1}`
+    `${a1} : ${b1}`,
+    `${a1/g1} : ${b1/g1+1}`
   ];
   questions.push({
     type: 'choice',
     text: `Упрости отношение ${a1} : ${b1}`,
     hint: 'Раздели оба числа на их наибольший общий делитель.',
-    options: shuffle([ans1, ...wrong1]),
+    options: uniqueOptions(ans1, wrong1, 3),
     correct: ans1,
     explanation: `НОД(${a1}, ${b1}) = ${g1}. Делим: ${a1}÷${g1} = ${a1/g1}, ${b1}÷${g1} = ${b1/g1}. Ответ: ${ans1}.`
   });
 
-  // Q2: Отношение мальчиков к девочкам
+  // ---------- Q2: Отношение мальчиков к девочкам ----------
   const boys = randInt(6, 15) * 2;
   const girls = randInt(6, 15) * 2;
   const g2 = gcd(boys, girls);
@@ -366,22 +382,29 @@ function generateQuestions() {
   const wrong2 = [
     `${boys} : ${girls}`,
     `${girls/g2} : ${boys/g2}`,
-    `${boys/g2+1} : ${girls/g2}`
+    `${boys/g2+1} : ${girls/g2}`,
+    `${boys/g2} : ${girls/g2+1}`
   ];
   questions.push({
     type: 'choice',
     text: `В классе ${boys} мальчиков и ${girls} девочек. Чему равно отношение числа мальчиков к числу девочек (в несократимом виде)?`,
-    options: shuffle([ans2, ...wrong2]),
+    options: uniqueOptions(ans2, wrong2, 3),
     correct: ans2,
     explanation: `${boys} : ${girls} = ${ans2} (сокращаем на ${g2}).`
   });
 
-  // Q3: Цена ручек
+  // ---------- Q3: Цена ручек (прямая пропорция) ----------
   const count3a = randInt(2, 5);
   const pricePerItem3 = randInt(5, 20);
   const total3a = count3a * pricePerItem3;
   const count3b = randInt(5, 12);
   const ans3 = count3b * pricePerItem3;
+  const wrong3 = [
+    ans3 + pricePerItem3,
+    ans3 - pricePerItem3,
+    Math.round(total3a * count3b / count3a) !== ans3 ? Math.round(total3a * count3b / count3a) : ans3 + 5,
+    ans3 + randInt(5, 15)
+  ];
   questions.push({
     type: 'input',
     text: `${count3a} ручки стоят ${total3a} рублей. Сколько рублей будут стоить ${count3b} таких же ручек?`,
@@ -390,109 +413,115 @@ function generateQuestions() {
     explanation: `Цена одной ручки: ${total3a} ÷ ${count3a} = ${pricePerItem3} руб. Цена ${count3b} ручек: ${pricePerItem3} × ${count3b} = ${ans3} руб.`
   });
 
-  // Q4: Пропорция x/a = b/c
+  // ---------- Q4: Найди x в пропорции (прямая пропорция) ----------
+  // x / a = b / c, где b = x*k, c = a*k — всё целое
+  const x4 = randInt(2, 10);
+  const a4 = randInt(2, 8);
   const k4 = randInt(2, 5);
-  let a4f = k4 * randInt(1, 3);
-  let c4f = k4 * randInt(2, 4);
-  let x4f = randInt(2, 8) * k4;
-  let b4f = (x4f * c4f) / a4f;
-  if (!Number.isInteger(b4f)) {
-    a4f = 5; c4f = 15; x4f = 4; b4f = 12;
-  }
+  const b4 = x4 * k4;
+  const c4 = a4 * k4;
+  // Проверка: x4/a4 = b4/c4 → x4*c4 = x4*a4*k4; a4*b4 = a4*x4*k4 — равны ✓
+  const wrong4 = [x4 + 2, x4 - 1 > 0 ? x4 - 1 : x4 + 3, x4 * 2, a4];
   questions.push({
     type: 'input',
-    text: `Найди неизвестный член пропорции: x / ${a4f} = ${b4f} / ${c4f}`,
+    text: `Найди неизвестный член пропорции: x / ${a4} = ${b4} / ${c4}`,
     hint: 'Используй основное свойство пропорции: произведение крайних равно произведению средних.',
-    correct: String(x4f),
-    explanation: `x · ${c4f} = ${a4f} · ${b4f} → ${c4f}x = ${a4f*b4f} → x = ${x4f}.`
+    correct: String(x4),
+    explanation: `x · ${c4} = ${a4} · ${b4} → ${c4}x = ${a4*b4} → x = ${a4*b4} ÷ ${c4} = ${x4}.`
   });
 
-  // Q5: Рабочие и дни (обратная пропорция)
-  let w5a = randInt(3, 6);
-  let d5a = randInt(6, 15);
-  let totalWork5 = w5a * d5a;
-  let w5b, d5b;
-  for (let w = w5a + 1; w <= w5a + 6; w++) {
-    if (totalWork5 % w === 0) { w5b = w; d5b = totalWork5 / w; break; }
-  }
-  if (!Number.isInteger(d5b)) { w5a = 4; d5a = 12; w5b = 6; d5b = 8; totalWork5 = 48; }
-  const wrong5 = [d5b + 2, d5b - 1, d5b + 3].filter(x => x !== d5b && x > 0);
-  questions.push({
-    type: 'choice',
-    text: `${w5a} рабочих выполняют работу за ${d5a} дней. За сколько дней выполнят эту же работу ${w5b} рабочих (при той же производительности)?`,
-    hint: 'Это обратная пропорциональность: больше рабочих — меньше дней.',
-    options: shuffle([`${d5b} дней`, ...wrong5.slice(0,3).map(x => `${x} дней`)]),
-    correct: `${d5b} дней`,
-    explanation: `Обратная пропорция: ${w5a} · ${d5a} = ${w5b} · x → x = ${w5a*d5a} ÷ ${w5b} = ${d5b} дней.`
-  });
-
-  // Q6: Масштаб
-  const cm6 = randInt(2, 8);
-  const m6 = randInt(5, 50) * 5;
-  const realCm6 = m6 * 100;
-  const scale6 = realCm6 / cm6;
-  const ans6 = `1 : ${scale6}`;
-  const wrong6 = [`1 : ${scale6/10}`, `1 : ${scale6*10}`, `1 : ${scale6/2}`].map(s => s.replace('.0',''));
-  questions.push({
-    type: 'choice',
-    text: `На плане участок имеет длину ${cm6} см. В действительности это ${m6} м. Какой масштаб плана?`,
-    hint: 'Приведи обе величины к одним единицам (сантиметрам).',
-    options: shuffle([ans6, ...wrong6]),
-    correct: ans6,
-    explanation: `${m6} м = ${realCm6} см. Масштаб: ${cm6} : ${realCm6} = ${ans6}.`
-  });
-
-  // Q7: Раствор соли
-  const saltParts = randInt(2, 4);
-  const waterParts = randInt(5, 9);
-  const totalParts7 = saltParts + waterParts;
-  const partMass7 = randInt(10, 30);
-  const totalMass7 = totalParts7 * partMass7;
-  const saltMass7 = saltParts * partMass7;
+  // ---------- Q5: Насос (прямая пропорция) ----------
+  const rate5 = randInt(10, 30); // литров в час
+  const hours5a = randInt(2, 5);
+  const liters5a = rate5 * hours5a;
+  const hours5b = randInt(5, 10);
+  const liters5b = rate5 * hours5b;
+  const wrong5 = [liters5b + rate5, liters5b - rate5, rate5 * (hours5b + 1), liters5b + randInt(5, 20)];
   questions.push({
     type: 'input',
-    text: `В растворе ${saltParts} части соли и ${waterParts} частей воды. Всего масса раствора — ${totalMass7} г. Сколько граммов соли в растворе?`,
-    hint: 'Сначала найди массу одной части.',
-    correct: String(saltMass7),
-    explanation: `Всего частей: ${saltParts} + ${waterParts} = ${totalParts7}. Масса одной части: ${totalMass7} ÷ ${totalParts7} = ${partMass7} г. Соль: ${saltParts} · ${partMass7} = ${saltMass7} г.`
+    text: `За ${hours5a} часов насос выкачал ${liters5a} литров воды. Сколько литров выкачает этот насос за ${hours5b} часов (при той же производительности)?`,
+    hint: 'Найди, сколько литров насос выкачивает за 1 час.',
+    correct: String(liters5b),
+    explanation: `Производительность: ${liters5a} ÷ ${hours5a} = ${rate5} л/ч. За ${hours5b} часов: ${rate5} × ${hours5b} = ${liters5b} л.`
   });
 
-  // Q8: Молоко-сыр
-  const milkA = randInt(2, 5) * 50;
-  const cheeseA = randInt(2, 5) * 4;
-  const milkB = milkA * randInt(3, 8);
-  const cheeseB = (milkB / milkA) * cheeseA;
+  // ---------- Q6: Автомобиль (прямая пропорция) ----------
+  const speed6 = randInt(3, 12) * 10; // 30..120 км/ч
+  const time6a = randInt(2, 5);
+  const dist6a = speed6 * time6a;
+  const time6b = randInt(5, 9);
+  const dist6b = speed6 * time6b;
+  const wrong6 = [dist6b + speed6, dist6b - speed6, speed6 * (time6b + 1), dist6b + randInt(10, 50)];
   questions.push({
     type: 'input',
-    text: `Из ${milkA} кг молока получают ${cheeseA} кг сыра. Сколько кг сыра можно получить из ${milkB} кг молока?`,
-    correct: String(cheeseB),
-    explanation: `Прямая пропорция: ${milkA}/${cheeseA} = ${milkB}/x → x = ${milkB} · ${cheeseA} ÷ ${milkA} = ${cheeseB} кг.`
+    text: `Автомобиль за ${time6a} часа проехал ${dist6a} км. Сколько километров он проедет за ${time6b} часов с той же скоростью?`,
+    hint: 'Сначала найди скорость автомобиля.',
+    correct: String(dist6b),
+    explanation: `Скорость: ${dist6a} ÷ ${time6a} = ${speed6} км/ч. За ${time6b} часов: ${speed6} × ${time6b} = ${dist6b} км.`
   });
 
-  // Q9: Скорости
-  const ratioA = randInt(2, 5);
-  const ratioB = ratioA + randInt(1, 4);
-  const speedA = randInt(3, 10) * ratioA;
-  const speedB = (speedA / ratioA) * ratioB;
+  // ---------- Q7: Компот — ягоды и сахар (прямая пропорция) ----------
+  const berriesPart7 = 2;
+  const sugarPart7 = randInt(2, 5);
+  // Чтобы sugar был целым, berries должен делиться на berriesPart7
+  const berriesMult7 = randInt(3, 10);
+  const berries7 = berriesPart7 * berriesMult7 * 10; // 60..200, делится на 2
+  const sugar7 = berries7 * sugarPart7 / berriesPart7; // целое
+  const wrong7 = [sugar7 + berriesMult7 * 10, sugar7 - berriesMult7 * 10, sugar7 + 50, sugar7 - 30].filter(x => x > 0 && x !== sugar7);
   questions.push({
     type: 'input',
-    text: `Отношение двух скоростей равно ${ratioA} : ${ratioB}. Первая скорость — ${speedA} км/ч. Найди вторую скорость (в км/ч).`,
-    correct: String(speedB),
-    explanation: `${speedA} / v = ${ratioA} / ${ratioB} → v = ${speedA} · ${ratioB} ÷ ${ratioA} = ${speedB} км/ч.`
+    text: `Для приготовления компота ягоды и сахар берут в отношении ${berriesPart7} : ${sugarPart7}. Сколько граммов сахара нужно, если взяли ${berries7} г ягод?`,
+    hint: 'Найди массу одной части, затем умножь на число частей сахара.',
+    correct: String(sugar7),
+    explanation: `Одна часть: ${berries7} ÷ ${berriesPart7} = ${berries7/berriesPart7} г. Сахар: ${berries7/berriesPart7} × ${sugarPart7} = ${sugar7} г.`
   });
 
-  // Q10: Проверка пропорции
+  // ---------- Q8: Молоко-сыр (прямая пропорция) ----------
+  const milkA8 = randInt(2, 5) * 50;
+  const cheeseA8 = randInt(2, 5) * 4;
+  const mult8 = randInt(3, 8);
+  const milkB8 = milkA8 * mult8;
+  const cheeseB8 = cheeseA8 * mult8;
+  const wrong8 = [cheeseB8 + cheeseA8, cheeseB8 - cheeseA8, cheeseA8 * (mult8 + 1), cheeseB8 + 10];
+  questions.push({
+    type: 'input',
+    text: `Из ${milkA8} кг молока получают ${cheeseA8} кг сыра. Сколько кг сыра можно получить из ${milkB8} кг молока?`,
+    correct: String(cheeseB8),
+    explanation: `Прямая пропорция: ${milkA8} кг → ${cheeseA8} кг, ${milkB8} кг → x. x = ${milkB8} × ${cheeseA8} ÷ ${milkA8} = ${cheeseB8} кг.`
+  });
+
+  // ---------- Q9: Скорости (прямая пропорция) ----------
+  const ratioA9 = randInt(2, 5);
+  const ratioB9 = ratioA9 + randInt(1, 4);
+  const speedA9 = randInt(3, 10) * ratioA9;
+  const speedB9 = (speedA9 / ratioA9) * ratioB9;
+  const wrong9 = [speedB9 + ratioB9, speedB9 - ratioA9, speedA9 + ratioB9, speedB9 + 5];
+  questions.push({
+    type: 'input',
+    text: `Отношение двух скоростей равно ${ratioA9} : ${ratioB9}. Первая скорость — ${speedA9} км/ч. Найди вторую скорость (в км/ч).`,
+    correct: String(speedB9),
+    explanation: `${speedA9} / v = ${ratioA9} / ${ratioB9} → v = ${speedA9} × ${ratioB9} ÷ ${ratioA9} = ${speedB9} км/ч.`
+  });
+
+  // ---------- Q10: Проверка пропорции ----------
   const p1 = randInt(2, 6);
   const p2 = randInt(2, 6);
-  const p3 = randInt(2, 8) * p1;
-  const p4correct = (p2 * p3) / p1;
+  const mult10 = randInt(2, 8);
+  const p3 = p1 * mult10;
+  const p4correct = p2 * mult10; // целое: p2 * (p3/p1) = p2 * mult10
   const p4wrong = p4correct + randInt(1, 3) * (Math.random() < 0.5 ? 1 : -1);
+  if (p4wrong === p4correct) p4wrong = p4correct + 2;
+  const wrongOptions10 = [
+    'Верно',
+    String(p4wrong + 2),
+    String(p4correct + 3)
+  ].filter(x => String(x) !== String(p4correct));
   questions.push({
     type: 'choice',
-    text: `Пропорция ${p1} : ${p2} = ${p3} : ${Math.round(p4wrong)} — верна ли она? Если нет, какое число должно стоять вместо ${Math.round(p4wrong)}?`,
-    options: shuffle([String(Math.round(p4correct)), 'Верно', String(Math.round(p4wrong) + 2), String(Math.round(p4correct) + 3)]),
-    correct: String(Math.round(p4correct)),
-    explanation: `Проверка: ${p1} · ${Math.round(p4wrong)} = ${p1*p4wrong}, а ${p2} · ${p3} = ${p2*p3} — не равны. Верно: ${p1} : ${p2} = ${p3} : ${Math.round(p4correct)} (${p1}·${Math.round(p4correct)} = ${p2}·${p3} = ${p2*p3}).`
+    text: `Пропорция ${p1} : ${p2} = ${p3} : ${p4wrong} — верна ли она? Если нет, какое число должно стоять вместо ${p4wrong}?`,
+    options: uniqueOptions(String(p4correct), wrongOptions10, 3),
+    correct: String(p4correct),
+    explanation: `Проверка: ${p1} × ${p4wrong} = ${p1*p4wrong}, а ${p2} × ${p3} = ${p2*p3} — не равны. Верно: ${p1} : ${p2} = ${p3} : ${p4correct} (${p1}×${p4correct} = ${p2}×${p3} = ${p2*p3}).`
   });
 
   return questions;
@@ -509,7 +538,6 @@ let answered = false;
 let startTime = null;
 let endTime = null;
 let timerInterval = null;
-let lastFileName = '';
 
 // ============ ЭКРАНЫ ============
 const content = document.getElementById('content');
@@ -540,7 +568,7 @@ function showRegistration() {
         <button class="btn btn-primary" id="startBtn">Начать тест →</button>
       </div>
       <div class="notice">
-        ⚠️ После завершения теста файл с результатами будет <strong>автоматически сформирован и скачан</strong> на твоё устройство. Имя файла — твоя фамилия и имя. Тебе останется загрузить его в общую папку Облака Mail.ru.
+        ⚠️ После завершения теста файл с результатами будет <strong>автоматически сформирован и скачан</strong>. Имя файла — твоя фамилия и имя. Тебе останется загрузить его в общую папку Облака Mail.ru.
       </div>
     </div>
   `;
@@ -606,7 +634,7 @@ function renderQuestion() {
 
   if (q.type === 'choice') {
     html += `<div class="options" id="options">`;
-    q.options.forEach((opt, i) => {
+    q.options.forEach((opt) => {
       html += `<button class="option" data-val="${opt}">${opt}</button>`;
     });
     html += `</div>`;
@@ -709,7 +737,7 @@ function buildFileContent() {
 
   let c = `========================================\n`;
   c += `  СТАТИСТИКА ТЕСТА\n`;
-  c += `  Тема: Отношения и пропорции (6 класс)\n`;
+  c += `  Тема: Прямая пропорциональность (6 класс)\n`;
   c += `========================================\n\n`;
   c += `УЧЕНИК\n`;
   c += `  Фамилия: ${student.lastName}\n`;
@@ -743,14 +771,14 @@ function downloadResultFile() {
   const blob = new Blob([fileContent], { type: 'text/plain;charset=utf-8' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
-  lastFileName = `${student.lastName}_${student.firstName}_результат.txt`;
+  const fileName = `${student.lastName}_${student.firstName}_результат.txt`;
   a.href = url;
-  a.download = lastFileName;
+  a.download = fileName;
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
   URL.revokeObjectURL(url);
-  return lastFileName;
+  return fileName;
 }
 
 function showResult() {
@@ -763,16 +791,15 @@ function showResult() {
   document.getElementById('scoreText').textContent = `Баллы: ${score}`;
   timerEl.style.display = 'none';
 
-  // АВТОМАТИЧЕСКОЕ скачивание файла
   const fileName = downloadResultFile();
 
   const percent = (score / questions.length) * 100;
   let emoji, title, message;
-  if (percent === 100) { emoji = '🏆'; title = 'Превосходно!'; message = 'Все ответы верные! Ты отлично разбираешься в пропорциях.'; }
+  if (percent === 100) { emoji = '🏆'; title = 'Превосходно!'; message = 'Все ответы верные! Ты отлично разбираешься в прямой пропорциональности.'; }
   else if (percent >= 80) { emoji = '🎉'; title = 'Отличный результат!'; message = 'Ты хорошо понимаешь тему. Ещё чуть-чуть — и будет идеально!'; }
   else if (percent >= 60) { emoji = '👍'; title = 'Хороший результат'; message = 'Базовые понятия усвоены. Повтори те вопросы, где были ошибки.'; }
   else if (percent >= 40) { emoji = '📚'; title = 'Нужно подтянуть'; message = 'Рекомендуем перечитать тему и попробовать ещё раз.'; }
-  else { emoji = '💪'; title = 'Не сдавайся!'; message = 'Перечитай теорию об отношениях и пропорциях, затем пройди тест заново.'; }
+  else { emoji = '💪'; title = 'Не сдавайся!'; message = 'Перечитай теорию о прямой пропорциональности, затем пройди тест заново.'; }
 
   let details = answers.map((a, i) => `
     <div class="result-item">
