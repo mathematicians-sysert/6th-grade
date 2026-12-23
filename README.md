@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Рабочий лист: Пропорции — 6 класс</title>
+<title>Математика • 6 класс</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/latin-400-normal.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/fontsource/fonts/inter@latest/latin-700-normal.css">
 <style>
@@ -16,7 +16,7 @@
     color: #2d3748;
   }
   .container {
-    max-width: 780px;
+    max-width: 820px;
     margin: 0 auto;
     background: #fff;
     border-radius: 20px;
@@ -30,7 +30,22 @@
     text-align: center;
   }
   .header h1 { font-size: 24px; margin-bottom: 8px; }
-  .header p { opacity: 0.9; font-size: 15px; }
+  .header p { opacity: 0.95; font-size: 15px; line-height: 1.5; }
+  .structure-info {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+  }
+  .structure-badge {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(255,255,255,0.2);
+    color: #fff;
+  }
   .progress-wrap {
     padding: 20px 40px 0;
     background: #f7fafc;
@@ -71,18 +86,7 @@
     font-weight: 700;
     margin-bottom: 14px;
   }
-  .q-level {
-    display: inline-block;
-    padding: 4px 12px;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: 700;
-    margin-left: 8px;
-  }
-  .level-base { background: #c6f6d5; color: #22543d; }
-  .level-advanced { background: #feebc8; color: #744210; }
-  .level-high { background: #fed7d7; color: #742a2a; }
-  .q-topic {
+  .q-block {
     display: inline-block;
     background: #edf2ff;
     color: #667eea;
@@ -99,17 +103,7 @@
     font-weight: 500;
     color: #2d3748;
   }
-  .q-task {
-    background: #f7fafc;
-    border-left: 4px solid #667eea;
-    padding: 14px 18px;
-    border-radius: 8px;
-    font-size: 15px;
-    margin: 12px 0 18px;
-    color: #2d3748;
-    font-weight: 600;
-  }
-  .q-proportion {
+  .q-expression {
     background: #f7fafc;
     border-left: 4px solid #667eea;
     padding: 20px 24px;
@@ -121,13 +115,18 @@
     color: #2d3748;
     text-align: center;
     letter-spacing: 1px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 14px;
-    flex-wrap: wrap;
+    line-height: 1.8;
   }
-  /* Двухэтажная дробь */
+  .q-task {
+    background: #f7fafc;
+    border-left: 4px solid #667eea;
+    padding: 14px 18px;
+    border-radius: 8px;
+    font-size: 15px;
+    margin: 12px 0 18px;
+    color: #2d3748;
+    font-weight: 600;
+  }
   .fraction {
     display: inline-block;
     vertical-align: middle;
@@ -146,6 +145,15 @@
     padding: 4px 8px 0;
     font-size: 1em;
   }
+  .mixed {
+    display: inline-flex;
+    align-items: center;
+    font-style: normal;
+  }
+  .mixed .whole {
+    font-size: 1em;
+    margin-right: 2px;
+  }
   .input-answer {
     width: 100%;
     padding: 14px 18px;
@@ -156,10 +164,40 @@
     transition: border-color 0.2s;
   }
   .input-answer:focus { outline: none; border-color: #667eea; }
-  .input-hint {
+  .frac-input-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    justify-content: center;
+    margin: 16px 0;
+  }
+  .frac-input-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .frac-input-box label {
     font-size: 12px;
     color: #718096;
-    margin-top: 6px;
+    font-weight: 700;
+  }
+  .frac-input-box input {
+    width: 90px;
+    padding: 10px;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: 18px;
+    text-align: center;
+    font-family: inherit;
+    transition: border-color 0.2s;
+  }
+  .frac-input-box input:focus { outline: none; border-color: #667eea; }
+  .frac-input-line {
+    width: 90px;
+    height: 3px;
+    background: #2d3748;
+    margin: 4px 0;
   }
   .btn-row {
     display: flex;
@@ -331,42 +369,30 @@
     margin-top: 8px;
     font-weight: 700;
   }
-  .structure-info {
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-    margin-top: 14px;
-    flex-wrap: wrap;
-  }
-  .structure-badge {
-    padding: 4px 12px;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: 700;
-  }
   @media (max-width: 600px) {
     .header, .content, .progress-wrap { padding-left: 20px; padding-right: 20px; }
     .header h1 { font-size: 20px; }
     .q-text { font-size: 16px; }
-    .q-proportion { font-size: 19px; padding: 16px; }
+    .q-expression { font-size: 18px; padding: 16px; }
   }
 </style>
 </head>
 <body>
   <div class="container">
     <div class="header">
-      <h1>⚖️ Пропорции</h1>
-      <p>Рабочий лист • 6 класс • 10 заданий разного уровня</p>
+      <h1>📐 Математика • 6 класс</h1>
+      <p>Задания на урок</p>
       <div class="structure-info">
-        <span class="structure-badge level-base">Базовый: 6</span>
-        <span class="structure-badge level-advanced">Повышенный: 3</span>
-        <span class="structure-badge level-high">Высокий: 1</span>
+        <span class="structure-badge">Блок 1: Выражения</span>
+        <span class="structure-badge">Блок 2: Отношения</span>
+        <span class="structure-badge">Блок 3: Уравнения</span>
+        <span class="structure-badge">Блок 4: Задачи</span>
       </div>
       <div class="timer" id="timer" style="display:none;">⏱ <span id="timerValue">00:00</span></div>
     </div>
     <div class="progress-wrap" id="progressWrap" style="display:none;">
       <div class="progress-info">
-        <span id="progressText">Задание 1 из 10</span>
+        <span id="progressText">Задание 1 из 8</span>
         <span id="scoreText">Баллы: 0</span>
       </div>
       <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
@@ -379,7 +405,17 @@
 function randInt(min, max) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
 }
-function gcd(a, b) { return b === 0 ? a : gcd(b, a % b); }
+function pick(arr) {
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
 function formatTime(seconds) {
   const m = Math.floor(seconds / 60).toString().padStart(2, '0');
   const s = (seconds % 60).toString().padStart(2, '0');
@@ -389,231 +425,207 @@ function formatDateTime(d) {
   const pad = n => n.toString().padStart(2, '0');
   return `${pad(d.getDate())}.${pad(d.getMonth()+1)}.${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
 }
-// Двухэтажная дробь HTML
+function formatDate(d) {
+  const pad = n => n.toString().padStart(2, '0');
+  return `${pad(d.getDate())}.${pad(d.getMonth()+1)}.${d.getFullYear()}`;
+}
 function fracHTML(num, den) {
   return `<span class="fraction"><span class="num">${num}</span><span class="den">${den}</span></span>`;
 }
-// Дробь текстом
 function fracText(num, den) {
   return `${num}/${den}`;
 }
-// Сокращение дроби
-function reduceFrac(num, den) {
-  const g = gcd(Math.abs(num), Math.abs(den));
-  return { n: num / g, d: den / g, g };
+function gcd(a, b) { return b === 0 ? a : gcd(b, a % b); }
+function reduceFrac(n, d) {
+  const g = gcd(Math.abs(n), Math.abs(d));
+  return { n: n / g, d: d / g };
 }
 
 // ============ ГЕНЕРАТОР ЗАДАЧ ============
 function generateQuestions() {
   const questions = [];
 
-  // ================= БАЗОВЫЙ УРОВЕНЬ (6 заданий) =================
-
-  // ---------- Q1 (Б): Найти неизвестный член пропорции ----------
-  const c1 = randInt(2, 8);
-  const x1 = randInt(2, 12);
-  const a1 = randInt(2, 8);
-  let b1 = (x1 * c1) / a1;
-  let c1f = c1, a1f = a1, b1f = b1, x1f = x1;
-  if (!Number.isInteger(b1f)) {
-    a1f = 4; c1f = 6; x1f = 8; b1f = 12;
-  }
+  // ================= БЛОК 1: Значение выражений (2 задания) =================
+  const variants1a = [
+    { expr: '(3,5 + 0,45) − 0,25 + 1,2', answer: '2', steps: '(3,5 + 0,45) − 0,25 + 1,2 = 3,95 − 0,25 + 1,2 = 3,7 + 1,2 = 4,9' },
+    { expr: '(2,7 + 0,35) − 0,15 + 1,4', answer: '4,3', steps: '(2,7 + 0,35) − 0,15 + 1,4 = 3,05 − 0,15 + 1,4 = 2,9 + 1,4 = 4,3' },
+    { expr: '(4,2 + 0,55) − 0,35 + 1,1', answer: '5,5', steps: '(4,2 + 0,55) − 0,35 + 1,1 = 4,75 − 0,35 + 1,1 = 4,4 + 1,1 = 5,5' },
+    { expr: '(5,1 + 0,25) − 0,45 + 1,3', answer: '6,2', steps: '(5,1 + 0,25) − 0,45 + 1,3 = 5,35 − 0,45 + 1,3 = 4,9 + 1,3 = 6,2' },
+    { expr: '(6,3 + 0,15) − 0,25 + 1,05', answer: '7,25', steps: '(6,3 + 0,15) − 0,25 + 1,05 = 6,45 − 0,25 + 1,05 = 6,2 + 1,05 = 7,25' }
+  ];
+  const v1a = pick(variants1a);
   questions.push({
-    level: 'base',
-    topic: 'Член пропорции',
-    text: `Реши пропорцию:`,
-    proportionHTML: `${fracHTML('x', a1f)} = ${fracHTML(b1f, c1f)}`,
-    proportionText: `x/${a1f} = ${b1f}/${c1f}`,
-    task: `Найди значение x.`,
-    correct: String(x1f),
-    formulaHTML: `x = ${fracHTML(`${a1f} · ${b1f}`, c1f)} = ${x1f}`,
-    formulaText: `x = (${a1f}·${b1f})/${c1f} = ${x1f}`,
-    explanation: `По основному свойству пропорции: x · ${c1f} = ${a1f} · ${b1f}. Тогда x = ${a1f*b1f} / ${c1f} = ${x1f}.`
+    block: 'Блок 1',
+    blockNum: '1а',
+    topic: 'Выражение',
+    inputType: 'single',
+    text: `Найдите значение выражения:`,
+    expressionHTML: v1a.expr,
+    expressionText: v1a.expr,
+    task: `Вычисли и запиши ответ.`,
+    correct: v1a.answer,
+    formulaHTML: v1a.steps,
+    formulaText: v1a.steps,
+    explanation: `Выполняем действия по порядку: ${v1a.steps}.`
   });
 
-  // ---------- Q2 (Б): Цена и количество ----------
-  const count2 = randInt(2, 5);
-  const priceOne2 = randInt(5, 25);
-  const total2 = count2 * priceOne2;
-  const count2b = randInt(5, 12);
-  const ans2 = count2b * priceOne2;
+  const variants1b = [
+    { expr: '3,5 − 0,25 + 0,85 − 1,1', answer: '3', steps: '3,5 − 0,25 + 0,85 − 1,1 = 3,25 + 0,85 − 1,1 = 4,1 − 1,1 = 3' },
+    { expr: '4,2 − 0,25 + 0,65 − 1,3', answer: '3,3', steps: '4,2 − 0,25 + 0,65 − 1,3 = 3,95 + 0,65 − 1,3 = 4,6 − 1,3 = 3,3' },
+    { expr: '5,4 − 0,25 + 1,05 − 2,2', answer: '4', steps: '5,4 − 0,25 + 1,05 − 2,2 = 5,15 + 1,05 − 2,2 = 6,2 − 2,2 = 4' },
+    { expr: '2,8 − 0,25 + 1,35 − 1,4', answer: '2,5', steps: '2,8 − 0,25 + 1,35 − 1,4 = 2,55 + 1,35 − 1,4 = 3,9 − 1,4 = 2,5' }
+  ];
+  const v1b = pick(variants1b);
   questions.push({
-    level: 'base',
-    topic: 'Прямая пропорция',
-    text: `${count2} одинаковые ручки стоят ${total2} рублей.`,
-    proportionHTML: `${fracHTML(total2, count2)} = ${fracHTML('x', count2b)}`,
-    proportionText: `${total2}/${count2} = x/${count2b}`,
-    task: `Сколько рублей будут стоить ${count2b} таких же ручек?`,
-    correct: String(ans2),
-    formulaHTML: `x = ${fracHTML(`${total2} · ${count2b}`, count2)} = ${ans2}`,
-    formulaText: `x = (${total2}·${count2b})/${count2} = ${ans2}`,
-    explanation: `Цена одной ручки: ${total2} ÷ ${count2} = ${priceOne2} руб. Стоимость ${count2b} ручек: ${priceOne2} × ${count2b} = ${ans2} руб.`
+    block: 'Блок 1',
+    blockNum: '1б',
+    topic: 'Выражение',
+    inputType: 'single',
+    text: `Найдите значение выражения:`,
+    expressionHTML: v1b.expr,
+    expressionText: v1b.expr,
+    task: `Вычисли и запиши ответ.`,
+    correct: v1b.answer,
+    formulaHTML: v1b.steps,
+    formulaText: v1b.steps,
+    explanation: `Выполняем действия по порядку: ${v1b.steps}.`
   });
 
-  // ---------- Q3 (Б): Процент от числа ----------
-  const percent3 = [10, 20, 25, 50][randInt(0, 3)];
-  let base3 = 100;
-  if (percent3 === 25) base3 = randInt(2, 10) * 4;
-  else if (percent3 === 20) base3 = randInt(2, 10) * 5;
-  else if (percent3 === 50) base3 = randInt(2, 20) * 2;
-  else base3 = randInt(2, 20) * 10;
-  const ans3 = (percent3 * base3) / 100;
-  questions.push({
-    level: 'base',
-    topic: 'Процент от числа',
-    text: `Найди ${percent3}% от числа ${base3}.`,
-    proportionHTML: `${fracHTML('x', base3)} = ${fracHTML(percent3, 100)}`,
-    proportionText: `x/${base3} = ${percent3}/100`,
-    task: `Запиши результат.`,
-    correct: String(ans3),
-    formulaHTML: `x = ${fracHTML(`${base3} · ${percent3}`, 100)} = ${ans3}`,
-    formulaText: `x = (${base3}·${percent3})/100 = ${ans3}`,
-    explanation: `Составим пропорцию: x/${base3} = ${percent3}/100. Отсюда x = ${base3} · ${percent3} / 100 = ${ans3}.`
+  // ================= БЛОК 2: Отношение величин (2 задания) =================
+  const variants2 = [
+    { a: 18, unitA: 'см', b: 45, unitB: 'см', convB: 1, convText: '' },
+    { a: 350, unitA: 'г', b: 1.4, unitB: 'кг', convB: 1000, convText: '1,4 кг = 1400 г' },
+    { a: 15, unitA: 'мин', b: 1, unitB: 'ч', convB: 60, convText: '1 ч = 60 мин' },
+    { a: 400, unitA: 'м', b: 2, unitB: 'км', convB: 1000, convText: '2 км = 2000 м' },
+    { a: 24, unitA: 'см', b: 36, unitB: 'см', convB: 1, convText: '' },
+    { a: 250, unitA: 'г', b: 1, unitB: 'кг', convB: 1000, convText: '1 кг = 1000 г' },
+    { a: 45, unitA: 'мин', b: 1, unitB: 'ч', convB: 60, convText: '1 ч = 60 мин' },
+    { a: 600, unitA: 'м', b: 3, unitB: 'км', convB: 1000, convText: '3 км = 3000 м' },
+    { a: 12, unitA: 'см', b: 48, unitB: 'см', convB: 1, convText: '' },
+    { a: 750, unitA: 'г', b: 2.5, unitB: 'кг', convB: 1000, convText: '2,5 кг = 2500 г' }
+  ];
+  const v2 = shuffle(variants2).slice(0, 2);
+  v2.forEach((v, idx) => {
+    const bInSameUnits = v.b * v.convB;
+    const r = reduceFrac(v.a, bInSameUnits);
+    const letter = idx === 0 ? '2а' : '2б';
+    let convLine = v.convText ? v.convText + '. ' : '';
+    questions.push({
+      block: 'Блок 2',
+      blockNum: letter,
+      topic: 'Отношение',
+      inputType: 'fraction',
+      text: `Найдите отношение величин (запишите в виде несократимой дроби):`,
+      expressionHTML: `${v.a} ${v.unitA} к ${v.b} ${v.unitB}`,
+      expressionText: `${v.a} ${v.unitA} к ${v.b} ${v.unitB}`,
+      task: `Запиши ответ в виде несократимой дроби.`,
+      correctNum: r.n,
+      correctDen: r.d,
+      correct: fracText(r.n, r.d),
+      formulaHTML: `${convLine}${fracHTML(v.a, bInSameUnits)} = ${fracHTML(r.n, r.d)}`,
+      formulaText: `${convLine}${v.a}/${bInSameUnits} = ${fracText(r.n, r.d)}`,
+      explanation: `${convLine}Отношение: ${v.a} / ${bInSameUnits} = ${fracText(r.n, r.d)}.`
+    });
   });
 
-  // ---------- Q4 (Б): Отношение двух чисел ----------
-  const rA4 = randInt(2, 5);
-  const rB4 = randInt(2, 5);
-  const knownA4 = randInt(2, 8) * rA4;
-  const knownB4 = (knownA4 / rA4) * rB4;
-  questions.push({
-    level: 'base',
-    topic: 'Отношение',
-    text: `Отношение двух чисел равно ${rA4} : ${rB4}. Первое число равно ${knownA4}.`,
-    proportionHTML: `${fracHTML(rA4, rB4)} = ${fracHTML(knownA4, 'x')}`,
-    proportionText: `${rA4}/${rB4} = ${knownA4}/x`,
-    task: `Найди второе число.`,
-    correct: String(knownB4),
-    formulaHTML: `x = ${fracHTML(`${knownA4} · ${rB4}`, rA4)} = ${knownB4}`,
-    formulaText: `x = (${knownA4}·${rB4})/${rA4} = ${knownB4}`,
-    explanation: `Составим пропорцию: ${rA4}/${rB4} = ${knownA4}/x. Отсюда x = ${knownA4} · ${rB4} / ${rA4} = ${knownB4}.`
+  // ================= БЛОК 3: Уравнения через пропорцию (2 задания) =================
+  const variants3 = [
+    { expr: `${fracHTML('x', '4,8')} = ${fracHTML('3', '1,2')}`, ans: '12',
+      steps: `По основному свойству пропорции: x · 1,2 = 4,8 · 3. x = ${fracHTML('14,4', '1,2')} = 12.` },
+    { expr: `${fracHTML('6,4', 'x')} = ${fracHTML('1,6', '0,5')}`, ans: '2',
+      steps: `По основному свойству пропорции: x · 1,6 = 6,4 · 0,5. x = ${fracHTML('3,2', '1,6')} = 2.` },
+    { expr: `${fracHTML('9', 'x')} = ${fracHTML('3,6', '1,2')}`, ans: '3',
+      steps: `По основному свойству пропорции: x · 3,6 = 9 · 1,2. x = ${fracHTML('10,8', '3,6')} = 3.` },
+    { expr: `${fracHTML('3,2', '0,8')} = ${fracHTML('x', '2,5')}`, ans: '10',
+      steps: `По основному свойству пропорции: x · 0,8 = 3,2 · 2,5. x = ${fracHTML('8', '0,8')} = 10.` },
+    { expr: `${fracHTML('x', '2,5')} = ${fracHTML('4,2', '1,4')}`, ans: '7,5',
+      steps: `По основному свойству пропорции: x · 1,4 = 2,5 · 4,2. x = ${fracHTML('10,5', '1,4')} = 7,5.` },
+    { expr: `${fracHTML('5,4', 'x')} = ${fracHTML('2,7', '1,5')}`, ans: '3',
+      steps: `По основному свойству пропорции: x · 2,7 = 5,4 · 1,5. x = ${fracHTML('8,1', '2,7')} = 3.` },
+    { expr: `${fracHTML('7,2', 'x')} = ${fracHTML('2,4', '0,5')}`, ans: '1,5',
+      steps: `По основному свойству пропорции: x · 2,4 = 7,2 · 0,5. x = ${fracHTML('3,6', '2,4')} = 1,5.` },
+    { expr: `${fracHTML('2,8', '0,7')} = ${fracHTML('x', '1,5')}`, ans: '6',
+      steps: `По основному свойству пропорции: x · 0,7 = 2,8 · 1,5. x = ${fracHTML('4,2', '0,7')} = 6.` }
+  ];
+  const v3 = shuffle(variants3).slice(0, 2);
+  v3.forEach((v, idx) => {
+    const letter = idx === 0 ? '3а' : '3б';
+    questions.push({
+      block: 'Блок 3',
+      blockNum: letter,
+      topic: 'Уравнение',
+      inputType: 'single',
+      text: `Решите уравнение с помощью основного свойства пропорции:`,
+      expressionHTML: v.expr,
+      expressionText: 'уравнение',
+      task: `Найди значение x.`,
+      correct: v.ans,
+      formulaHTML: v.steps,
+      formulaText: v.steps,
+      explanation: v.steps
+    });
   });
 
-  // ---------- Q5 (Б): Рецепт (пропорция) ----------
-  const portions5a = randInt(2, 5);
-  const flour5 = portions5a * randInt(50, 150);
-  const portions5b = randInt(4, 10);
-  const flourPerPortion5 = flour5 / portions5a;
-  const ans5 = flourPerPortion5 * portions5b;
-  questions.push({
-    level: 'base',
-    topic: 'Рецепт',
-    text: `Для приготовления ${portions5a} порций пирога нужно ${flour5} г муки.`,
-    proportionHTML: `${fracHTML(flour5, portions5a)} = ${fracHTML('x', portions5b)}`,
-    proportionText: `${flour5}/${portions5a} = x/${portions5b}`,
-    task: `Сколько граммов муки нужно для ${portions5b} порций?`,
-    correct: String(ans5),
-    formulaHTML: `x = ${fracHTML(`${flour5} · ${portions5b}`, portions5a)} = ${ans5}`,
-    formulaText: `x = (${flour5}·${portions5b})/${portions5a} = ${ans5}`,
-    explanation: `На одну порцию: ${flour5} ÷ ${portions5a} = ${flourPerPortion5} г. На ${portions5b} порций: ${flourPerPortion5} × ${portions5b} = ${ans5} г.`
-  });
-
-  // ---------- Q6 (Б): Реши пропорцию (средний член неизвестен) ----------
-  const a6 = randInt(3, 12);
-  const c6 = randInt(2, 8);
-  const b6 = randInt(2, 6);
-  let x6 = (a6 * c6) / b6;
-  let a6f = a6, b6f = b6, c6f = c6, x6f = x6;
-  if (!Number.isInteger(x6f)) {
-    a6f = 6; b6f = 4; c6f = 8; x6f = 12;
-  }
-  questions.push({
-    level: 'base',
-    topic: 'Член пропорции',
-    text: `Реши пропорцию:`,
-    proportionHTML: `${fracHTML(a6f, 'x')} = ${fracHTML(b6f, c6f)}`,
-    proportionText: `${a6f}/x = ${b6f}/${c6f}`,
-    task: `Найди значение x.`,
-    correct: String(x6f),
-    formulaHTML: `x = ${fracHTML(`${a6f} · ${c6f}`, b6f)} = ${x6f}`,
-    formulaText: `x = (${a6f}·${c6f})/${b6f} = ${x6f}`,
-    explanation: `По основному свойству пропорции: ${b6f} · x = ${a6f} · ${c6f}. Тогда x = ${a6f*c6f} / ${b6f} = ${x6f}.`
-  });
-
-  // ================= ПОВЫШЕННЫЙ УРОВЕНЬ (3 задания) =================
-
-  // ---------- Q7 (П): Масштаб ----------
-  const scale7 = [100, 200, 500, 1000][randInt(0, 3)];
-  const planDist7 = randInt(2, 10);
-  const realDist7m = (planDist7 * scale7) / 100;
-  let scale7f = scale7, planDist7f = planDist7, realDist7mF = realDist7m;
-  if (!Number.isInteger(realDist7mF)) {
-    scale7f = 500; planDist7f = 4; realDist7mF = 20;
-  }
-  questions.push({
-    level: 'advanced',
-    topic: 'Масштаб',
-    text: `Масштаб плана — 1 : ${scale7f}. Расстояние на плане равно ${planDist7f} см.`,
-    proportionHTML: `${fracHTML(1, scale7f)} = ${fracHTML(planDist7f, 'x (см)')}`,
-    proportionText: `1/${scale7f} = ${planDist7f}/x(см)`,
-    task: `Найди реальное расстояние (в метрах).`,
-    correct: String(realDist7mF),
-    formulaHTML: `x = ${planDist7f} · ${scale7f} = ${planDist7f*scale7f} см = ${realDist7mF} м`,
-    formulaText: `x = ${planDist7f}·${scale7f} = ${planDist7f*scale7f} см = ${realDist7mF} м`,
-    explanation: `В 1 см плана — ${scale7f} см реальности. В ${planDist7f} см — ${planDist7f} · ${scale7f} = ${planDist7f*scale7f} см. Переведём в метры: ${planDist7f*scale7f} ÷ 100 = ${realDist7mF} м.`
-  });
-
-  // ---------- Q8 (П): Скорость и расстояние ----------
-  const speed8 = randInt(4, 12) * 10;
-  const time8a = randInt(2, 4);
-  const dist8a = speed8 * time8a;
-  const time8b = randInt(4, 8);
-  const dist8b = speed8 * time8b;
-  questions.push({
-    level: 'advanced',
-    topic: 'Движение',
-    text: `Автомобиль за ${time8a} часа проехал ${dist8a} км.`,
-    proportionHTML: `${fracHTML(dist8a, time8a)} = ${fracHTML('x', time8b)}`,
-    proportionText: `${dist8a}/${time8a} = x/${time8b}`,
-    task: `Сколько километров он проедет за ${time8b} часов с той же скоростью?`,
-    correct: String(dist8b),
-    formulaHTML: `x = ${fracHTML(`${dist8a} · ${time8b}`, time8a)} = ${dist8b}`,
-    formulaText: `x = (${dist8a}·${time8b})/${time8a} = ${dist8b}`,
-    explanation: `Скорость: ${dist8a} ÷ ${time8a} = ${speed8} км/ч. За ${time8b} часов: ${speed8} × ${time8b} = ${dist8b} км.`
-  });
-
-  // ---------- Q9 (П): Число по проценту ----------
-  const percent9 = [10, 20, 25, 50][randInt(0, 3)];
-  const value9 = randInt(4, 20);
-  const part9 = (percent9 * value9) / 100;
-  let percent9f = percent9, part9f = part9, value9f = value9;
-  if (!Number.isInteger(part9f)) {
-    percent9f = 25; value9f = 40; part9f = 10;
-  }
-  questions.push({
-    level: 'advanced',
-    topic: 'Число по проценту',
-    text: `${percent9f}% некоторого числа равны ${part9f}.`,
-    proportionHTML: `${fracHTML(percent9f, 100)} = ${fracHTML(part9f, 'x')}`,
-    proportionText: `${percent9f}/100 = ${part9f}/x`,
-    task: `Найди это число.`,
-    correct: String(value9f),
-    formulaHTML: `x = ${fracHTML(`${part9f} · 100`, percent9f)} = ${value9f}`,
-    formulaText: `x = (${part9f}·100)/${percent9f} = ${value9f}`,
-    explanation: `Составим пропорцию: ${percent9f}/100 = ${part9f}/x. Отсюда x = ${part9f} · 100 / ${percent9f} = ${value9f}.`
-  });
-
-  // ================= ВЫСОКИЙ УРОВЕНЬ (1 задание) =================
-
-  // ---------- Q10 (В): Составная задача на пропорцию ----------
-  // Сплав: меди и цинка в отношении a:b. Масса сплава M. Найти массу меди.
-  const rA10 = randInt(2, 5);
-  const rB10 = randInt(2, 5);
-  const totalParts10 = rA10 + rB10;
-  const partMass10 = randInt(5, 20);
-  const mass10 = totalParts10 * partMass10;
-  const copperMass10 = rA10 * partMass10;
-  questions.push({
-    level: 'high',
-    topic: 'Составная задача',
-    text: `Медь и цинк берут для изготовления сплава в отношении ${rA10} : ${rB10}. Масса полученного сплава — ${mass10} кг.`,
-    proportionHTML: `${fracHTML('масса меди', mass10)} = ${fracHTML(rA10, `${rA10} + ${rB10}`)}`,
-    proportionText: `масса меди/${mass10} = ${rA10}/(${rA10}+${rB10})`,
-    task: `Найди массу меди в сплаве (в кг).`,
-    correct: String(copperMass10),
-    formulaHTML: `x = ${fracHTML(`${mass10} · ${rA10}`, totalParts10)} = ${copperMass10}`,
-    formulaText: `x = (${mass10}·${rA10})/${totalParts10} = ${copperMass10}`,
-    explanation: `Всего частей: ${rA10} + ${rB10} = ${totalParts10}. Масса одной части: ${mass10} ÷ ${totalParts10} = ${partMass10} кг. Масса меди (${rA10} частей): ${rA10} · ${partMass10} = ${copperMass10} кг.`
+  // ================= БЛОК 4: Задачи с пропорцией (2 задания) =================
+  const variants4 = [
+    {
+      text: `Из 20 кг свежих яблок получается 3,6 кг сушёных. Сколько килограммов сушёных яблок получится из 35 кг свежих?`,
+      ans: '6,3',
+      steps: `Составим пропорцию: ${fracHTML('20', '3,6')} = ${fracHTML('35', 'x')}. x = ${fracHTML('3,6 · 35', '20')} = ${fracHTML('126', '20')} = 6,3 кг.`
+    },
+    {
+      text: `Из 15 кг свежих яблок получается 2,7 кг сушёных. Сколько килограммов сушёных яблок получится из 40 кг свежих?`,
+      ans: '7,2',
+      steps: `Составим пропорцию: ${fracHTML('15', '2,7')} = ${fracHTML('40', 'x')}. x = ${fracHTML('2,7 · 40', '15')} = ${fracHTML('108', '15')} = 7,2 кг.`
+    },
+    {
+      text: `Поезд прошёл 210 км за 3,5 ч. Какое расстояние он пройдёт за 5 ч при той же скорости?`,
+      ans: '300',
+      steps: `Составим пропорцию: ${fracHTML('210', '3,5')} = ${fracHTML('x', '5')}. x = ${fracHTML('210 · 5', '3,5')} = ${fracHTML('1050', '3,5')} = 300 км.`
+    },
+    {
+      text: `Поезд прошёл 180 км за 3 ч. Какое расстояние он пройдёт за 5 ч при той же скорости?`,
+      ans: '300',
+      steps: `Составим пропорцию: ${fracHTML('180', '3')} = ${fracHTML('x', '5')}. x = ${fracHTML('180 · 5', '3')} = ${fracHTML('900', '3')} = 300 км.`
+    },
+    {
+      text: `На 5 одинаковых костюмов израсходовали 15 м ткани. Сколько метров ткани потребуется на 8 таких же костюмов?`,
+      ans: '24',
+      steps: `Составим пропорцию: ${fracHTML('5', '15')} = ${fracHTML('8', 'x')}. x = ${fracHTML('15 · 8', '5')} = ${fracHTML('120', '5')} = 24 м.`
+    },
+    {
+      text: `На 4 одинаковых платья израсходовали 12 м ткани. Сколько метров ткани потребуется на 7 таких же платьев?`,
+      ans: '21',
+      steps: `Составим пропорцию: ${fracHTML('4', '12')} = ${fracHTML('7', 'x')}. x = ${fracHTML('12 · 7', '4')} = ${fracHTML('84', '4')} = 21 м.`
+    },
+    {
+      text: `За 4 часа автомат упаковывает 36 коробок. Сколько коробок он упакует за 7 часов при той же производительности?`,
+      ans: '63',
+      steps: `Составим пропорцию: ${fracHTML('4', '36')} = ${fracHTML('7', 'x')}. x = ${fracHTML('36 · 7', '4')} = ${fracHTML('252', '4')} = 63 коробки.`
+    },
+    {
+      text: `За 3 часа насос выкачивает 45 литров воды. Сколько литров он выкачает за 5 часов при той же производительности?`,
+      ans: '75',
+      steps: `Составим пропорцию: ${fracHTML('3', '45')} = ${fracHTML('5', 'x')}. x = ${fracHTML('45 · 5', '3')} = ${fracHTML('225', '3')} = 75 л.`
+    }
+  ];
+  const v4 = shuffle(variants4).slice(0, 2);
+  v4.forEach((v, idx) => {
+    const letter = idx === 0 ? '4а' : '4б';
+    questions.push({
+      block: 'Блок 4',
+      blockNum: letter,
+      topic: 'Задача',
+      inputType: 'single',
+      text: v.text,
+      expressionHTML: '',
+      expressionText: '',
+      task: `Реши задачу с помощью пропорции и запиши ответ (число, без единиц измерения).`,
+      correct: v.ans,
+      formulaHTML: v.steps,
+      formulaText: v.steps,
+      explanation: v.steps
+    });
   });
 
   return questions;
@@ -625,20 +637,9 @@ let questions = [];
 let current = 0;
 let score = 0;
 let answers = [];
-let startTime = null;
+let startTime = new Date();
 let endTime = null;
 let timerInterval = null;
-
-function levelName(level) {
-  if (level === 'base') return 'Базовый';
-  if (level === 'advanced') return 'Повышенный';
-  return 'Высокий';
-}
-function levelClass(level) {
-  if (level === 'base') return 'level-base';
-  if (level === 'advanced') return 'level-advanced';
-  return 'level-high';
-}
 
 // ============ ЭКРАНЫ ============
 const content = document.getElementById('content');
@@ -646,12 +647,19 @@ const progressWrap = document.getElementById('progressWrap');
 const timerEl = document.getElementById('timer');
 const timerValue = document.getElementById('timerValue');
 
+function startGlobalTimer() {
+  timerEl.style.display = 'inline-block';
+  timerInterval = setInterval(() => {
+    const elapsed = Math.floor((Date.now() - startTime.getTime()) / 1000);
+    timerValue.textContent = formatTime(elapsed);
+  }, 1000);
+}
+
 function showRegistration() {
   progressWrap.style.display = 'none';
-  timerEl.style.display = 'none';
   content.innerHTML = `
     <div class="reg-form">
-      <h2 style="margin-bottom:8px; text-align:center;">📝 Регистрация</h2>
+      <h2 style="margin-bottom:8px; text-align:center;">📝 Задания на урок</h2>
       <p style="text-align:center; color:#718096; margin-bottom:24px; font-size:14px;">
         Укажи фамилию и имя перед началом работы
       </p>
@@ -669,11 +677,13 @@ function showRegistration() {
         <button class="btn btn-primary" id="startBtn">Начать работу →</button>
       </div>
       <div class="notice">
-        ⚠️ Тебе предстоит решить <strong>10 заданий</strong> на тему «Пропорции»:<br>
-        • <span class="structure-badge level-base">Базовый: 6 заданий</span><br>
-        • <span class="structure-badge level-advanced">Повышенный: 3 задания</span><br>
-        • <span class="structure-badge level-high">Высокий: 1 задание</span><br><br>
-        Отвечай только числом (без единиц измерения). После завершения файл со статистикой будет <strong>автоматически скачан</strong>.
+        ⚠️ Тебе предстоит решить <strong>8 заданий</strong> из 4 блоков:<br>
+        • <strong>Блок 1</strong> — значение выражений (2 задания)<br>
+        • <strong>Блок 2</strong> — отношения величин (2 задания)<br>
+        • <strong>Блок 3</strong> — уравнения через пропорцию (2 задания)<br>
+        • <strong>Блок 4</strong> — задачи с пропорцией (2 задания)<br><br>
+        📌 После завершения файл со статистикой будет <strong>автоматически скачан</strong>.<br>
+        ⏱ <strong>Время отсчитывается с момента открытия страницы</strong>.
       </div>
     </div>
   `;
@@ -708,14 +718,7 @@ function startTest() {
   score = 0;
   answers = [];
 
-  startTime = new Date();
   progressWrap.style.display = 'block';
-  timerEl.style.display = 'inline-block';
-  timerInterval = setInterval(() => {
-    const elapsed = Math.floor((Date.now() - startTime.getTime()) / 1000);
-    timerValue.textContent = formatTime(elapsed);
-  }, 1000);
-
   renderQuestion();
 }
 
@@ -729,17 +732,39 @@ function renderQuestion() {
   const q = questions[current];
   updateProgress();
 
+  let exprBlock = '';
+  if (q.expressionHTML) {
+    exprBlock = `<div class="q-expression">${q.expressionHTML}</div>`;
+  }
+
+  let inputBlock = '';
+  if (q.inputType === 'fraction') {
+    inputBlock = `
+      <div class="frac-input-row">
+        <div class="frac-input-box">
+          <label>Числитель</label>
+          <input type="number" id="userNum" placeholder="?" autocomplete="off">
+          <div class="frac-input-line"></div>
+          <input type="number" id="userDen" placeholder="?" autocomplete="off">
+          <label>Знаменатель</label>
+        </div>
+      </div>
+    `;
+  } else {
+    inputBlock = `
+      <input type="text" class="input-answer" id="userInput" placeholder="Введи ответ..." autocomplete="off">
+    `;
+  }
+
   let html = `<div class="question">
     <div>
-      <span class="q-number">Задание ${current + 1}</span>
-      <span class="q-level ${levelClass(q.level)}">${levelName(q.level)}</span>
-      <span class="q-topic">${q.topic}</span>
+      <span class="q-number">№ ${q.blockNum}</span>
+      <span class="q-block">${q.block}</span>
     </div>
     <div class="q-text">${q.text}</div>
-    <div class="q-proportion">${q.proportionHTML}</div>
+    ${exprBlock}
     <div class="q-task">🎯 ${q.task}</div>
-    <input type="text" class="input-answer" id="userInput" placeholder="Введи числовой ответ..." autocomplete="off">
-    <div class="input-hint">Запиши только число (без единиц измерения).</div>
+    ${inputBlock}
     <div class="btn-row">
       <button class="btn btn-primary" id="checkBtn" disabled>Проверить</button>
     </div>
@@ -748,37 +773,99 @@ function renderQuestion() {
 
   content.innerHTML = html;
 
-  const input = document.getElementById('userInput');
   const checkBtn = document.getElementById('checkBtn');
-  input.addEventListener('input', () => {
-    checkBtn.disabled = input.value.trim() === '';
-  });
-  input.addEventListener('keypress', (e) => {
-    if (e.key === 'Enter' && !checkBtn.disabled) checkAnswer();
-  });
-  input.focus();
+
+  if (q.inputType === 'fraction') {
+    const numInput = document.getElementById('userNum');
+    const denInput = document.getElementById('userDen');
+    const checkInputs = () => {
+      checkBtn.disabled = !(numInput.value.trim() && denInput.value.trim());
+    };
+    numInput.addEventListener('input', checkInputs);
+    denInput.addEventListener('input', checkInputs);
+    numInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter' && !checkBtn.disabled) checkAnswer();
+    });
+    denInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter' && !checkBtn.disabled) checkAnswer();
+    });
+    numInput.focus();
+  } else {
+    const input = document.getElementById('userInput');
+    input.addEventListener('input', () => {
+      checkBtn.disabled = input.value.trim() === '';
+    });
+    input.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter' && !checkBtn.disabled) checkAnswer();
+    });
+    input.focus();
+  }
+
   checkBtn.addEventListener('click', checkAnswer);
+}
+
+function normalizeAnswer(s) {
+  return s.trim().replace(/\s+/g, '').replace(',', '.');
 }
 
 function checkAnswer() {
   const q = questions[current];
-  const input = document.getElementById('userInput');
-  const userAnswer = input.value.trim().replace(',', '.');
-  input.disabled = true;
+  let userAnswer = '';
+  let isCorrect = false;
 
-  const isCorrect = userAnswer === q.correct || parseFloat(userAnswer) === parseFloat(q.correct);
+  if (q.inputType === 'fraction') {
+    const numInput = document.getElementById('userNum');
+    const denInput = document.getElementById('userDen');
+    const userNum = parseInt(numInput.value.trim());
+    const userDen = parseInt(denInput.value.trim());
+    numInput.disabled = true;
+    denInput.disabled = true;
+
+    userAnswer = `${userNum}/${userDen}`;
+    // Ответ верен, если числитель и знаменатель точно совпадают с несократимой дробью
+    isCorrect = (userNum === q.correctNum && userDen === q.correctDen);
+
+    if (isCorrect) {
+      numInput.style.borderColor = '#38a169';
+      numInput.style.background = '#c6f6d5';
+      denInput.style.borderColor = '#38a169';
+      denInput.style.background = '#c6f6d5';
+    } else {
+      numInput.style.borderColor = '#e53e3e';
+      numInput.style.background = '#fed7d7';
+      denInput.style.borderColor = '#e53e3e';
+      denInput.style.background = '#fed7d7';
+    }
+  } else {
+    const input = document.getElementById('userInput');
+    const rawAnswer = input.value.trim();
+    userAnswer = normalizeAnswer(rawAnswer);
+    input.disabled = true;
+
+    const correctNorm = normalizeAnswer(q.correct);
+    const userNum = parseFloat(userAnswer);
+    const correctNum = parseFloat(correctNorm);
+
+    if (userAnswer === correctNorm) {
+      isCorrect = true;
+    } else if (!isNaN(userNum) && !isNaN(correctNum) && Math.abs(userNum - correctNum) < 1e-6) {
+      isCorrect = true;
+    }
+
+    input.style.borderColor = isCorrect ? '#38a169' : '#e53e3e';
+    input.style.background = isCorrect ? '#c6f6d5' : '#fed7d7';
+  }
 
   if (isCorrect) score++;
-  input.style.borderColor = isCorrect ? '#38a169' : '#e53e3e';
-  input.style.background = isCorrect ? '#c6f6d5' : '#fed7d7';
 
   answers.push({
     correct: isCorrect,
     userAnswer,
     correctAnswer: q.correct,
-    question: `${q.text} ${q.proportionText} ${q.task}`,
+    block: q.block,
+    blockNum: q.blockNum,
+    question: `${q.text} ${q.expressionText || ''}`,
     topic: q.topic,
-    level: q.level,
     formula: q.formulaText
   });
 
@@ -804,49 +891,51 @@ function buildFileContent() {
   const elapsedSec = Math.floor((endTime - startTime) / 1000);
   const percent = (score / questions.length) * 100;
 
-  // Подсчёт по уровням
-  const byLevel = { base: { total: 0, correct: 0 }, advanced: { total: 0, correct: 0 }, high: { total: 0, correct: 0 } };
+  const byBlock = {};
   answers.forEach(a => {
-    byLevel[a.level].total++;
-    if (a.correct) byLevel[a.level].correct++;
+    if (!byBlock[a.block]) byBlock[a.block] = { total: 0, correct: 0 };
+    byBlock[a.block].total++;
+    if (a.correct) byBlock[a.block].correct++;
   });
 
-  let c = `========================================\n`;
-  c += `  РАБОЧИЙ ЛИСТ — СТАТИСТИКА\n`;
-  c += `  Тема: Пропорции\n`;
-  c += `  Класс: 6\n`;
-  c += `========================================\n\n`;
-  c += `УЧЕНИК\n`;
+  let c = `====================================================\n`;
+  c += `  МАТЕМАТИКА • 6 КЛАСС\n`;
+  c += `  Темы: обыкновенные и десятичные дроби, смешанные числа,\n`;
+  c += `        отношения, пропорция\n`;
+  c += `====================================================\n\n`;
+  c += `УЧЕНИК(ЦА)\n`;
   c += `  Фамилия: ${student.lastName}\n`;
   c += `  Имя:     ${student.firstName}\n`;
+  c += `  Дата:    ${formatDate(endTime)}\n`;
   c += `\n`;
   c += `ВРЕМЯ ВЫПОЛНЕНИЯ\n`;
-  c += `  Начало:       ${formatDateTime(startTime)}\n`;
-  c += `  Окончание:    ${formatDateTime(endTime)}\n`;
-  c += `  Длительность: ${formatTime(elapsedSec)}\n`;
+  c += `  Страница открыта: ${formatDateTime(startTime)}\n`;
+  c += `  Работа завершена: ${formatDateTime(endTime)}\n`;
+  c += `  Общее время:      ${formatTime(elapsedSec)}\n`;
+  c += `  (включая время регистрации)\n`;
   c += `\n`;
   c += `ОБЩИЙ РЕЗУЛЬТАТ\n`;
   c += `  Правильных ответов: ${score} из ${questions.length}\n`;
   c += `  Процент: ${percent}%\n`;
   c += `\n`;
-  c += `РЕЗУЛЬТАТЫ ПО УРОВНЯМ\n`;
-  c += `  Базовый (6 заданий):      ${byLevel.base.correct} / ${byLevel.base.total}\n`;
-  c += `  Повышенный (3 задания):   ${byLevel.advanced.correct} / ${byLevel.advanced.total}\n`;
-  c += `  Высокий (1 задание):      ${byLevel.high.correct} / ${byLevel.high.total}\n`;
+  c += `РЕЗУЛЬТАТЫ ПО БЛОКАМ\n`;
+  Object.keys(byBlock).sort().forEach(b => {
+    c += `  ${b}: ${byBlock[b].correct} / ${byBlock[b].total}\n`;
+  });
   c += `\n`;
   c += `ДЕТАЛИЗАЦИЯ ОТВЕТОВ\n`;
-  c += `----------------------------------------\n`;
+  c += `----------------------------------------------------\n`;
   answers.forEach((a, i) => {
-    c += `\nЗадание ${i + 1} [${levelName(a.level)} / ${a.topic}]:\n`;
+    c += `\n№ ${a.blockNum} [${a.block} / ${a.topic}]:\n`;
     c += `  ${a.question}\n`;
     c += `  Решение: ${a.formula}\n`;
     c += `  Ответ ученика:    ${a.userAnswer}\n`;
     c += `  Правильный ответ: ${a.correctAnswer}\n`;
     c += `  Статус: ${a.correct ? 'ВЕРНО' : 'НЕВЕРНО'}\n`;
   });
-  c += `\n========================================\n`;
+  c += `\n====================================================\n`;
   c += `Файл сформирован: ${formatDateTime(new Date())}\n`;
-  c += `========================================\n`;
+  c += `====================================================\n`;
   return c;
 }
 
@@ -855,7 +944,7 @@ function downloadResultFile() {
   const blob = new Blob([fileContent], { type: 'text/plain;charset=utf-8' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
-  const fileName = `${student.lastName}_${student.firstName}_результат.txt`;
+  const fileName = `${student.lastName}_${student.firstName}_6класс_результат.txt`;
   a.href = url;
   a.download = fileName;
   document.body.appendChild(a);
@@ -877,24 +966,28 @@ function showResult() {
 
   const fileName = downloadResultFile();
 
-  // Подсчёт по уровням
-  const byLevel = { base: { total: 0, correct: 0 }, advanced: { total: 0, correct: 0 }, high: { total: 0, correct: 0 } };
+  const byBlock = {};
   answers.forEach(a => {
-    byLevel[a.level].total++;
-    if (a.correct) byLevel[a.level].correct++;
+    if (!byBlock[a.block]) byBlock[a.block] = { total: 0, correct: 0 };
+    byBlock[a.block].total++;
+    if (a.correct) byBlock[a.block].correct++;
   });
 
   const percent = (score / questions.length) * 100;
   let emoji, title, message;
-  if (percent === 100) { emoji = '🏆'; title = 'Превосходно!'; message = 'Все задания решены верно! Ты отлично владеешь темой «Пропорции».'; }
-  else if (percent >= 80) { emoji = '🎉'; title = 'Отличный результат!'; message = 'Ты хорошо понимаешь тему. Ещё чуть-чуть — и будет идеально!'; }
-  else if (percent >= 60) { emoji = '👍'; title = 'Хороший результат'; message = 'Базовые навыки усвоены. Повтори задания повышенного и высокого уровня.'; }
-  else if (percent >= 40) { emoji = '📚'; title = 'Нужно подтянуть'; message = 'Рекомендуем повторить основное свойство пропорции и решение задач.'; }
-  else { emoji = '💪'; title = 'Не сдавайся!'; message = 'Перечитай теорию о пропорциях и попробуй ещё раз.'; }
+  if (percent === 100) { emoji = '🏆'; title = 'Превосходно!'; message = 'Все задания решены верно! Отличная работа!'; }
+  else if (percent >= 80) { emoji = '🎉'; title = 'Отличный результат!'; message = 'Ты хорошо владеешь темой. Ещё чуть-чуть — и будет идеально!'; }
+  else if (percent >= 60) { emoji = '👍'; title = 'Хороший результат'; message = 'Базовые навыки усвоены. Повтори темы, где были ошибки.'; }
+  else if (percent >= 40) { emoji = '📚'; title = 'Нужно подтянуть'; message = 'Рекомендуем повторить правила действий с дробями и основное свойство пропорции.'; }
+  else { emoji = '💪'; title = 'Не сдавайся!'; message = 'Перечитай теорию и попробуй ещё раз.'; }
+
+  let blockDetails = Object.keys(byBlock).sort().map(b =>
+    `<div style="margin:4px 0;"><strong>${b}:</strong> ${byBlock[b].correct} из ${byBlock[b].total}</div>`
+  ).join('');
 
   let details = answers.map((a, i) => `
     <div class="result-item">
-      <span>Задание ${i + 1} <span class="q-level ${levelClass(a.level)}" style="margin-left:6px; font-size:11px;">${levelName(a.level)}</span></span>
+      <span>№ ${a.blockNum} <span style="color:#718096; font-size:12px;">(${a.block})</span></span>
       <span class="${a.correct ? 'status-ok' : 'status-no'}">${a.correct ? '✓ Верно' : '✗ Неверно'}</span>
     </div>`).join('');
 
@@ -905,16 +998,15 @@ function showResult() {
       <div class="result-score">${score} <span>/ ${questions.length}</span></div>
       <div class="result-message">${message}</div>
       <div class="time-info">
-        <div><strong>Ученик:</strong> ${student.lastName} ${student.firstName}</div>
-        <div><strong>Начало работы:</strong> ${formatDateTime(startTime)}</div>
-        <div><strong>Окончание:</strong> ${formatDateTime(endTime)}</div>
-        <div><strong>Время выполнения:</strong> ${formatTime(elapsedSec)}</div>
+        <div><strong>Ученик(ца):</strong> ${student.lastName} ${student.firstName}</div>
+        <div><strong>Дата:</strong> ${formatDate(endTime)}</div>
+        <div><strong>Страница открыта:</strong> ${formatDateTime(startTime)}</div>
+        <div><strong>Работа завершена:</strong> ${formatDateTime(endTime)}</div>
+        <div><strong>Общее время:</strong> ${formatTime(elapsedSec)} <span style="font-size:12px; color:#718096;">(включая регистрацию)</span></div>
         <div><strong>Результат:</strong> ${score} из ${questions.length} (${percent}%)</div>
         <div style="margin-top:8px; border-top:1px solid #cbd5e0; padding-top:8px;">
-          <strong>По уровням:</strong><br>
-          <span class="q-level level-base">Базовый</span> ${byLevel.base.correct} / ${byLevel.base.total} &nbsp;
-          <span class="q-level level-advanced">Повышенный</span> ${byLevel.advanced.correct} / ${byLevel.advanced.total} &nbsp;
-          <span class="q-level level-high">Высокий</span> ${byLevel.high.correct} / ${byLevel.high.total}
+          <strong>По блокам:</strong>
+          ${blockDetails}
         </div>
       </div>
       <div class="result-details">${details}</div>
@@ -932,11 +1024,14 @@ function showResult() {
 
   document.getElementById('downloadAgainBtn').addEventListener('click', downloadResultFile);
   document.getElementById('restartBtn').addEventListener('click', () => {
+    startTime = new Date();
+    startGlobalTimer();
     showRegistration();
   });
 }
 
 // ============ СТАРТ ============
+startGlobalTimer();
 showRegistration();
 </script>
 </body>
